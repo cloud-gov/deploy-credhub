@@ -5,15 +5,12 @@ jobs:
   serial_groups: [staging, production]
   plan:
   - in_parallel:
-    - get: pipeline-config
-      trigger: true
     - get: pipeline-source
       trigger: true
       params: {depth: 1}
   - set_pipeline: self
     file: pipeline-source/ci/pipeline.yml
-    var_files:
-      - pipeline-config/credhub.yml
+
 
 - name: deploy-staging
   serial_groups: [staging]
@@ -86,9 +83,9 @@ jobs:
       TF_VAR_pages_user_agent: uaa-client:pages_user_agent_credhub_client
       TF_VAR_opensearch_proxy_ci_credhub_actor: uaa-client:opensearch_proxy_ci_client
       TF_VAR_opensearch_ci_credhub_actor: uaa-client:opensearch_ci_client
-      TF_VAR_credhub_server: https://credhub.fr-stage.cloud.gov
-      TF_VAR_credhub_client_id: ((staging-credhub-client-id))
-      TF_VAR_credhub_client_secret: ((staging-credhub-client-secret))
+      TF_VAR_credhub_server: ((staging-standalone-credhub.api-server))
+      TF_VAR_credhub_client_id: (((staging-standalone-credhub.admin-client))
+      TF_VAR_credhub_client_secret: ((staging-standalone-credhub.admin-secret))
       CREDHUB_CA_CERT: ((bosh-director-info.tooling.ca_cert))
   - put: slack
     params:
@@ -188,9 +185,9 @@ jobs:
       TF_VAR_doomsday_readonly_actor: uaa-client:doomsday_readonly_production
       TF_VAR_pgp_credhub_actor: uaa-client:pgp_credhub_client
       TF_VAR_pages_user_agent: uaa-client:pages_user_agent_credhub_client
-      TF_VAR_credhub_server: https://credhub.fr.cloud.gov
-      TF_VAR_credhub_client_id: ((production-credhub-client-id))
-      TF_VAR_credhub_client_secret: ((production-credhub-client-secret))
+      TF_VAR_credhub_server: ((production-standalone-credhub.api-server))
+      TF_VAR_credhub_client_id: ((production-standalone-credhub.admin-client))
+      TF_VAR_credhub_client_secret: ((production-standalone-credhub.admin-secret))
       TF_VAR_opensearch_proxy_ci_credhub_actor: uaa-client:opensearch_proxy_ci_client
       TF_VAR_opensearch_ci_credhub_actor: uaa-client:opensearch_ci_client
       CREDHUB_CA_CERT: ((bosh-director-info.tooling.ca_cert))
@@ -220,14 +217,6 @@ jobs:
       TERRAFORM_ACTION: apply
 
 resources:
-
-- name: pipeline-config
-  type: s3-iam
-  tags: [iaas]
-  source:
-    bucket: ((concourse-creds-bucket))
-    region_name: ((concourse-creds-bucket-region))
-    versioned_file: credhub.yml
 
 - name: pipeline-source
   type: git
