@@ -84,7 +84,7 @@ jobs:
       TF_VAR_opensearch_proxy_ci_credhub_actor: uaa-client:opensearch_proxy_ci_client
       TF_VAR_opensearch_ci_credhub_actor: uaa-client:opensearch_ci_client
       TF_VAR_credhub_server: ((jumpbox/staging-standalone-credhub.api-server))
-      TF_VAR_credhub_client_id: (((jumpbox/staging-standalone-credhub.admin-client))
+      TF_VAR_credhub_client_id: ((jumpbox/staging-standalone-credhub.admin-client))
       TF_VAR_credhub_client_secret: ((jumpbox/staging-standalone-credhub.admin-secret))
       CREDHUB_CA_CERT: ((bosh-director-info.tooling.ca_cert))
   - put: slack
