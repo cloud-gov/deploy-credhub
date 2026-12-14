@@ -83,9 +83,9 @@ jobs:
       TF_VAR_pages_user_agent: uaa-client:pages_user_agent_credhub_client
       TF_VAR_opensearch_proxy_ci_credhub_actor: uaa-client:opensearch_proxy_ci_client
       TF_VAR_opensearch_ci_credhub_actor: uaa-client:opensearch_ci_client
-      TF_VAR_credhub_server: ((staging-standalone-credhub.api-server))
-      TF_VAR_credhub_client_id: (((staging-standalone-credhub.admin-client))
-      TF_VAR_credhub_client_secret: ((staging-standalone-credhub.admin-secret))
+      TF_VAR_credhub_server: ((jumpbox/staging-standalone-credhub.api-server))
+      TF_VAR_credhub_client_id: (((jumpbox/staging-standalone-credhub.admin-client))
+      TF_VAR_credhub_client_secret: ((jumpbox/staging-standalone-credhub.admin-secret))
       CREDHUB_CA_CERT: ((bosh-director-info.tooling.ca_cert))
   - put: slack
     params:
@@ -185,9 +185,9 @@ jobs:
       TF_VAR_doomsday_readonly_actor: uaa-client:doomsday_readonly_production
       TF_VAR_pgp_credhub_actor: uaa-client:pgp_credhub_client
       TF_VAR_pages_user_agent: uaa-client:pages_user_agent_credhub_client
-      TF_VAR_credhub_server: ((production-standalone-credhub.api-server))
-      TF_VAR_credhub_client_id: ((production-standalone-credhub.admin-client))
-      TF_VAR_credhub_client_secret: ((production-standalone-credhub.admin-secret))
+      TF_VAR_credhub_server: ((jumpbox/production-standalone-credhub.api-server))
+      TF_VAR_credhub_client_id: ((jumpbox/production-standalone-credhub.admin-client))
+      TF_VAR_credhub_client_secret: ((jumpbox/production-standalone-credhub.admin-secret))
       TF_VAR_opensearch_proxy_ci_credhub_actor: uaa-client:opensearch_proxy_ci_client
       TF_VAR_opensearch_ci_credhub_actor: uaa-client:opensearch_ci_client
       CREDHUB_CA_CERT: ((bosh-director-info.tooling.ca_cert))
